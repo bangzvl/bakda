@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unduh Bakda</title>
+<meta name="description" content="Aplikasi Al-Qur'an dan ibadah harian. Gratis dan tanpa iklan, untuk Android dan iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unduh Bakda">
+<meta property="og:description" content="Aplikasi Al-Qur'an dan ibadah harian. Gratis dan tanpa iklan, untuk Android dan iPhone.">
+<meta property="og:image" content="https://bangzvl.github.io/bakda/unduh/gambar/pratinjau.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta property="og:url" content="https://bangzvl.github.io/bakda/unduh/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2358">
+<link rel="icon" href="../ikon-192.png">
+<style>
+@font-face{font-family:Jakarta;src:url(../font/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url(../font/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--latar:light-dark(#f1f6ff,#070d1b);--kartu:light-dark(#fff,#101a30);--teks:light-dark(#0b1f45,#eaf1ff);--redup:light-dark(#4d6085,#a3b3d0);--garis:light-dark(#d5e1f5,#22304f);--biru:light-dark(#1459c8,#86b4ff);--a:#0b2358;--b:#3f6fb5;--c:#f2c9a1}
+[data-l=subuh]{--a:#12204f;--b:#54689f;--c:#f0b69a}[data-l=siang]{--a:#134a96;--b:#4f97de;--c:#d6ebff}[data-l=senja]{--a:#2a1746;--b:#a2476b;--c:#ffb072}[data-l=malam]{--a:#050b22;--b:#12275a;--c:#3f4c8c}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;background:var(--latar);color:var(--teks);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Jakarta,sans-serif;letter-spacing:-.02em;line-height:1.14;text-wrap:balance}
+a{color:var(--biru)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ffc46b;outline-offset:3px}
+.w{width:min(1080px,100% - 40px);margin-inline:auto}
+.lgt{position:relative;overflow:hidden;color:#fff;background:linear-gradient(176deg,var(--a),var(--b) 62%,var(--c));transition:background .6s}
+.pola{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+.lgt .w{position:relative;display:grid;gap:44px;padding:max(28px,env(safe-area-inset-top)) 0 0;justify-items:center;text-align:center}
+.isi{padding-top:18px}
+.logo{width:76px;height:76px;display:block;margin:0 auto 22px}
+h1{font-size:clamp(38px,10vw,64px);font-weight:750}
+.lead{margin:16px auto 28px;max-width:31ch;font-size:19px;line-height:1.5;color:#ffffffe8}
+.ub{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:64px;width:min(100%,370px);padding:12px 30px;border-radius:22px;background:#fff;color:#0c2f78;font:700 20px/1.2 Jakarta,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 16px 34px -14px #00102eb0;transition:transform .15s}
+.ub:active{transform:scale(.98)}.ub svg{width:25px;height:25px;flex:none}
+.meta{margin-top:14px;font-size:15px;color:#ffffffde}
+.lain{display:inline-block;margin-top:12px;padding:6px;color:#fff;font-weight:600;font-size:16px;text-underline-offset:4px}
+.kbr{margin:18px auto 0;max-width:370px;padding:14px 18px;border-radius:18px;background:#0a1b3dcc;color:#fff;font-size:15.500px;line-height:1.5;text-align:left}.kbr[hidden]{display:none}.kbr b{display:block;font-size:16px}
+.hp{width:min(70vw,290px);aspect-ratio:460/976;border-radius:15.800% / 7.450%;background:#0a0c11;padding:1.600%;box-shadow:0 0 0 1.500px #69707c,0 40px 80px -24px #00102eb0;position:relative}
+.hp{padding:6px}.hp img{width:100%;height:100%;display:block;border-radius:14.200% / 6.650%;object-fit:cover}
+.lgt .hp{margin-bottom:-190px}.plu::after{content:"";position:absolute;left:50%;top:2.600%;width:27%;height:3.700%;border-radius:99px;background:#000;transform:translateX(-50%)}
+section{padding:62px 0 0}
+h2{font-size:clamp(27px,6.200vw,36px);font-weight:700}
+.ket{color:var(--redup);margin-top:8px;max-width:58ch}
+ol{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;counter-reset:n}
+ol li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:18px 20px;border-radius:22px;background:var(--kartu);border:1px solid var(--garis)}
+ol li::before{content:counter(n);width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:light-dark(#e2edff,#1a2947);color:var(--biru);font:700 19px/1 Jakarta,sans-serif}
+ol b{display:block;font-size:17.500px;line-height:1.4}ol span{color:var(--redup);font-size:16px;line-height:1.5;display:block;margin-top:2px}
+.gl{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding:6px max(20px,(100vw - 1080px)/2) 30px;scrollbar-width:none}.gl::-webkit-scrollbar{display:none}
+.gl figure{flex:none;width:min(62vw,232px);scroll-snap-align:center;margin:0}.gl .hp{width:100%;box-shadow:0 0 0 1.500px #69707c,0 22px 36px -20px #00102e90}.gl figcaption{margin-top:16px;text-align:center;font-weight:600;font-size:16px}
+details{border-top:1px solid var(--garis);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--garis)}summary{cursor:pointer;padding:16px 34px 16px 0;font-weight:600;font-size:17.500px;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:6px;top:24px;width:10px;height:10px;border:solid var(--redup);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}details[open] summary::after{transform:translateY(5px) rotate(225deg)}details p{padding:0 0 18px;color:var(--redup);max-width:64ch}
+.qr{display:none}
+footer{margin-top:64px;padding:28px 0 max(36px,env(safe-area-inset-bottom));border-top:1px solid var(--garis);color:var(--redup);font-size:15px}footer p+p{margin-top:6px}
+.bw{position:fixed;inset:auto 0 0;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:light-dark(#f1f6fff2,#070d1bf2);border-top:1px solid var(--garis);transform:translateY(110%);transition:transform .25s;z-index:5}.bw.tampil{transform:none}.bw .ub{width:100%;min-height:54px;font-size:18px;background:#1459c8;color:#fff;box-shadow:none}
+@media(min-width:860px){.lgt .w{grid-template-columns:1.050fr .95fr;text-align:left;justify-items:start;align-items:start;min-height:660px;gap:60px}.isi{padding:92px 0 90px}.logo{margin-left:0}.lead{margin-inline:0;font-size:21px}.kbr{margin-inline:0}.lgt .hp{width:340px;justify-self:center;margin:64px 0 -170px}ol{grid-template-columns:repeat(3,1fr)}ol li{grid-template-columns:1fr;gap:14px;padding:24px}.qr{display:flex;align-items:center;gap:18px;margin-top:30px;font-size:15.500px;line-height:1.45;max-width:340px}.qr svg{width:104px;height:104px;border-radius:12px;flex:none}.bw{display:none}.dua{display:grid;grid-template-columns:1fr 1.300fr;gap:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="lgt" id="lgt">
+ <svg class="pola" aria-hidden="true"><defs><pattern id="b" width="150" height="150" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.400"><path d="M37 37h76v76H37z"/><path d="M75 21l54 54-54 54-54-54z"/><path d="M0 75h21M129 75h21M75 0v21M75 129v21"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#b)"/></svg>
+ <div class="w">
+  <div class="isi">
+   <img class="logo" src="../logo/logo-putih.svg" alt="Logo Bakda" width="76" height="76">
+   <h1>Unduh Bakda</h1>
+   <p class="lead">Al-Qur’an, jadwal shalat, adzan, dan doa harian. Gratis dan tanpa iklan.</p>
+   <a class="ub" id="utama" href="../bakda.apk" download="bakda.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span id="utamaT">Unduh untuk Android</span></a>
+   <p class="meta" id="meta">Untuk Android 7 ke atas</p>
+   <a class="lain" id="lain" href="#iphone">Pakai iPhone?</a>
+   <div class="kbr" id="kbr" role="status" hidden></div>
+   <div class="qr"><svg viewBox="-2 -2 33 33" role="img" aria-label="Kode QR menuju halaman unduh Bakda" shape-rendering="crispEdges"><path fill="#fff" d="M-2-2h33v33H-2z"/><path fill="#0a1b3d" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM28 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM27 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM0 17h1v1h-1zM4 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM20 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg><span>Sedang di komputer? Pindai kode ini dengan kamera ponsel untuk membuka halaman ini.</span></div>
+  </div>
+  <div class="hp plu"><img src="gambar/beranda.webp" width="660" height="1434" alt="Beranda Bakda: hitung mundur menuju Maghrib, jadwal shalat, dan cuaca"></div>
+ </div>
+</header>
+<main>
+ <section class="w" id="android">
+  <h2>Cara memasang di Android</h2>
+  <ol>
+   <li><div><b>Ketuk Unduh</b><span>Tunggu sampai berkas bakda.apk selesai diunduh.</span></div></li>
+   <li><div><b>Buka berkasnya</b><span>Dari pemberitahuan, atau dari folder Download.</span></div></li>
+   <li><div><b>Izinkan, lalu pasang</b><span>Ponsel meminta izin karena aplikasi ini tidak diambil dari Play Store.</span></div></li>
+  </ol>
+ </section>
+ <section class="w" id="iphone">
+  <h2>Cara memasang di iPhone</h2>
+  <p class="ket">Bakda di iPhone dipasang langsung dari Safari, tanpa App Store.</p>
+  <ol>
+   <li><div><b>Buka Bakda di Safari</b><span><a href="../">Buka Bakda</a></span></div></li>
+   <li><div><b>Ketuk tombol Bagikan</b><span>Ikon kotak dengan panah ke atas.</span></div></li>
+   <li><div><b>Pilih Tambah ke Layar Utama</b><span>Bakda muncul seperti aplikasi biasa.</span></div></li>
+  </ol>
+ </section>
+ <section>
+  <div class="w"><h2>Isi aplikasinya</h2></div>
+  <div class="gl" tabindex="0" aria-label="Tangkapan layar Bakda">
+   <figure><div class="hp plu"><img loading="lazy" src="gambar/mushaf.webp" width="660" height="1434" alt="Mushaf surah Al-Mulk dengan warna tajwid"></div><figcaption>Mushaf berwarna tajwid</figcaption></figure>
+   <figure><div class="hp"><img loading="lazy" src="gambar/murottal.webp" width="660" height="1434" alt="Pemutar murottal surah Ar-Rahman"></div><figcaption>Murottal 8 qari</figcaption></figure>
+   <figure><div class="hp"><img loading="lazy" src="gambar/adzan.webp" width="660" height="1434" alt="Adzan Maghrib dengan lafaz Arab dan artinya"></div><figcaption>Adzan dan artinya</figcaption></figure>
+   <figure><div class="hp plu"><img loading="lazy" src="gambar/masjid.webp" width="660" height="1434" alt="Peta masjid di sekitar Istiqlal"></div><figcaption>Masjid terdekat</figcaption></figure>
+   <figure><div class="hp plu"><img loading="lazy" src="gambar/hijaiyah.webp" width="660" height="1434" alt="Halaman belajar huruf Hijaiyah"></div><figcaption>Belajar Hijaiyah</figcaption></figure>
+   <figure><div class="hp plu"><img loading="lazy" src="gambar/doa.webp" width="660" height="1434" alt="Kumpulan doa harian bersuara"></div><figcaption>Doa harian</figcaption></figure>
+   <figure><div class="hp plu"><img loading="lazy" src="gambar/malam.webp" width="660" height="1434" alt="Beranda Bakda dalam tampilan gelap"></div><figcaption>Tampilan gelap</figcaption></figure>
+  </div>
+ </section>
+ <section class="w dua" style="padding-top:34px">
+  <h2>Yang sering ditanyakan</h2>
+  <div style="margin-top:14px">
+   <details><summary>Kenapa muncul peringatan saat memasang?</summary><p>Android menampilkan peringatan untuk semua aplikasi yang dipasang di luar Play Store. Unduh Bakda hanya dari halaman ini supaya berkasnya asli.</p></details>
+   <details><summary>Adzannya tidak berbunyi. Apa yang harus dilakukan?</summary><p>Buka Bakda sekali, lalu izinkan notifikasi. Di Xiaomi, Redmi, dan POCO, aktifkan juga Mulai otomatis untuk Bakda di pengaturan aplikasi. Di iPhone, adzan hanya berbunyi selama Bakda terbuka.</p></details>
+   <details><summary>Apakah bisa dipakai tanpa internet?</summary><p>Teks Al-Qur’an, jadwal shalat, adzan, dan doa tetap bisa dibuka di aplikasi Android. Murottal, cuaca, dan peta masjid memerlukan internet.</p></details>
+   <details><summary>Bagaimana cara memperbarui?</summary><p>Aplikasi memberi tahu kalau ada versi baru. Anda juga bisa mengunduh lagi dari halaman ini dan memasangnya di atas versi lama. Catatan Anda tidak hilang.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div class="w"><p>Bakda, baca keseharian Al-Qur’an.</p><p><a href="../">Buka versi web</a></p></div></footer>
+<div class="bw" id="bw"><a class="ub" id="utama2" href="../bakda.apk" download="bakda.apk"><span>Unduh untuk Android</span></a></div>
+<script>
+(()=>{const $=s=>document.querySelector(s),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),dalam=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(ua),h=new Date().getHours();
+$('#lgt').dataset.l=h<4||h>=19?'malam':h<7?'subuh':h<16?'siang':h<19?'senja':'malam';
+if(ios){$('#utamaT').textContent='Pasang di iPhone';$('#utama').href='#iphone';$('#utama').removeAttribute('download');$('#utama svg').remove();$('#meta').textContent='Dipasang dari Safari, tanpa App Store';$('#lain').textContent='Pakai Android?';$('#lain').href='#android';$('#bw').remove();
+  $('#android').before($('#iphone'))}
+else{fetch('../versi.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{const t=['Versi '+v.versi];return fetch('../bakda.apk',{method:'HEAD',cache:'no-store'}).then(r=>{const n=+r.headers.get('content-length');if(r.ok&&n)t.push(Math.round(n/1048576)+' MB')}).catch(()=>{}).then(()=>{t.push('Android 7 ke atas');$('#meta').textContent=t.join(' • ')})}).catch(()=>{});
+  const kabar=(b,t)=>{const k=$('#kbr');k.hidden=false;k.innerHTML='<b></b><span></span>';k.firstChild.textContent=b;k.lastChild.textContent=t};
+  if(dalam)kabar('Buka dulu di Chrome','Peramban di dalam aplikasi ini sering memblokir unduhan. Ketuk menu titik tiga, lalu pilih Buka di browser.');
+  for(const e of[$('#utama'),$('#utama2')])e.addEventListener('click',()=>{if(!dalam)kabar('Bakda sedang diunduh','Setelah selesai, buka berkas bakda.apk dari pemberitahuan untuk memasangnya.');if(e.id==='utama2')scrollTo({top:0,behavior:'smooth'})});
+  new IntersectionObserver(([x])=>$('#bw').classList.toggle('tampil',!x.isIntersecting&&x.boundingClientRect.top<0)).observe($('#utama'))}
+})();
+</script>
+</body>
+</html>
