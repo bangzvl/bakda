@@ -1,0 +1,23 @@
+// Halaman pengenal: penuh pada kunjungan pertama, sekilas logo pada kunjungan berikutnya
+const pilihTema=()=>`<div class="tema" role="radiogroup" aria-label="Tampilan">${[['putih','Putih'],['hitam','Hitam']].map(([k,n])=>`<button role="radio" aria-checked="${temaKini()===k&&S.tema!=='auto'}" class="tm ${k}" data-a="tema:${k}">${logo()}<b>${n}</b></button>`).join('')}</div><button class="lihat oto" data-a="tema:auto" aria-pressed="${S.tema==='auto'}">${S.tema==='auto'?'Sedang mengikuti pengaturan perangkat':'Ikuti pengaturan perangkat'}</button>`;
+AKSI.tampilan=()=>buka('Pengaturan',`<h3 style="margin-bottom:10px">Tampilan</h3>${barisAkun()}<div class="isiTema" style="margin-top:14px">${pilihTema()}</div><h3 style="margin:22px 0 10px">Bahasa</h3>${pilihB()}<div class="daf">${[['tutor','tanya','w4','Buka tutorial'],['bukaH:qari','suara','w5','Atur qari murottal'],['lonceng:atur','matahari','w3','Pengingat dan notifikasi'],['cadangan','salin','w2','Cadangan data'],['bukaH:android','unduh','w2','Aplikasi Android'],['bukaH:pembaruan','baru','w1','Versi dan pembaruan'],['kota','pin','w1','Ganti kota'],['kenalLagi','info','w6','Lihat halaman pengenal']].map(([f,i,w,n])=>`<button class="brs" data-a="${f}"><span class="ub ${w}">${ik(i)}</span><span class="t" style="text-align:left"><b>${n}</b></span>${ik('panah')}</button>`).join('')}</div>`);
+AKSI.bukaH=h=>{dlg.close();location.hash=h};
+const segarTema=()=>$$('.isiTema').forEach(e=>e.innerHTML=pilihTema());
+AKSI.tema=k=>{S.tema=k;simpan();terapkanTema();segarTema()};
+AKSI.gantiTema=()=>AKSI.tema(temaKini()==='hitam'?'putih':'hitam');
+const K=$('#kenal');let slide=0;
+function bukaKenal(){K.className='';K.hidden=false;document.body.classList.add('terkunci');for(const e of['#main','#atas','#tab'])$(e).inert=true;slide=0;
+  K.innerHTML=`<div class="kIsi" id="kIsi" tabindex="0" aria-label="Pengenalan Bakda">
+  <section><div class="kGbr besarL"><span class="cincin"></span><span class="cincin"></span>${logo('gerak')}</div><h1>Bakda</h1><p>Baca keseharian Al-Qur'an. Bakda berarti setelah: luangkan beberapa menit setelah shalat untuk membaca.</p>${pilihB()}</section>
+  <section><div class="kGbr"><div class="bc kAy"><p class="ar" lang="ar">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ</p><p class="lat">Al-ḥamdu lillāhi rabbil-‘ālamīn(a).</p><p class="arti">Segala puji bagi Allah, Tuhan semesta alam.</p></div></div><h1>Baca dan pahami</h1><p>114 surah dengan latin, terjemahan, arti per kata, dan tafsir Kemenag. Murottalnya bisa diikuti ayat demi ayat.</p></section>
+  <section><div class="kGbr"><div class="fitur kc kFit">${[['masjid','Jadwal shalat',1],['kompas','Kiblat',6],['kalender','Kalender',1],['tangan','Doa',2],['bulan','Dzikir',3],['suara','Murottal',5]].map(([i,n,w])=>`<div><span class="ub w${w}">${ik(i)}</span>${n}</div>`).join('')}</div></div><h1>Teman ibadah harian</h1><p>Waktu shalat, doa, dzikir, dan catatan ibadah ada di satu tempat.</p></section>
+  <section><div class="kGbr kAtur"><div class="isiTema">${pilihTema()}</div><button class="brs" data-a="kota"><span class="ub w1">${ik('pin')}</span><span class="t"><small>Lokasi jadwal shalat</small><b id="kotaK">${esc(kotaKini()[0])}</b></span><span class="lihat">Ganti</span></button></div><h1>Sesuaikan dulu</h1><p>Pilih tampilan dan kota Anda. Keduanya bisa diganti kapan saja.</p></section></div>
+  <div class="kBwh"><div class="titik" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button class="tmb" id="kLanjut" data-a="kLanjut">Lanjut</button><button class="lihat" id="kLewat" data-a="masuk">Lewati</button></div>`;
+  const I=$('#kIsi'),tandai=()=>{slide=Math.round(I.scrollLeft/I.clientWidth);$$('.titik i',K).forEach((e,i)=>e.classList.toggle('on',i===slide));$('#kLanjut').textContent=slide===3?'Masuk ke Bakda':'Lanjut';$('#kLewat').style.visibility=slide===3?'hidden':'visible'};
+  I.addEventListener('scroll',tandai,{passive:true});I.onkeydown=e=>{if(e.key==='ArrowRight')geser(slide+1);if(e.key==='ArrowLeft')geser(slide-1)};tandai();K.tabIndex=-1;K.focus({preventScroll:true})}
+const geser=i=>{const I=$('#kIsi');I.scrollTo({left:Math.max(0,Math.min(3,i))*I.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const tutupKenal=()=>{K.classList.add('tutupK');document.body.classList.remove('terkunci');for(const e of['#main','#atas','#tab'])$(e).inert=false;setTimeout(()=>{K.hidden=true;K.innerHTML=''},520)};
+AKSI.kLanjut=()=>slide<3?geser(slide+1):AKSI.masuk();
+AKSI.masuk=()=>{S.kenal=true;simpan();tutupKenal();setTimeout(awalB,560)};
+AKSI.kenalLagi=()=>{dlg.close();bukaKenal()};
+if(S.kenal){K.hidden=false;K.className='kilat';K.innerHTML=logo('gerak');setTimeout(tutupKenal,900);setTimeout(awalB,1480)}else bukaKenal();

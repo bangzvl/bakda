@@ -1,0 +1,29 @@
+MENGAKTIFKAN PENYIMPANAN DATA DI GOOGLE DRIVE
+=============================================
+
+Tombol "Masuk dengan Google" sudah ada di aplikasi Android. Supaya data benar-benar
+tersimpan ke Google Drive, aplikasi ini perlu didaftarkan satu kali di Google Cloud
+memakai akun Google Anda. Gratis, dan APK tidak perlu dibuat ulang.
+
+1. Buka https://console.cloud.google.com lalu buat proyek baru, misalnya "Bakda".
+2. Buka "APIs & Services" > "Library", cari "Google Drive API", lalu tekan Enable.
+3. Buka "Google Auth Platform" (dulu "OAuth consent screen") dan isi nama aplikasi serta email Anda.
+   Pilih jenis pengguna External.
+4. Di bagian Data Access (Scopes), tambahkan:
+      https://www.googleapis.com/auth/drive.appdata
+5. Buka "Clients" > "Create client", pilih jenis Android, lalu isi:
+      Nama paket : id.bakda.app
+      SHA-1      : 77:7E:58:E2:52:23:B3:32:9E:60:46:70:C7:03:64:2C:6F:E6:E5:3A
+6. Di bagian Audience, tambahkan email Anda sebagai penguji (Test users),
+   atau tekan Publish app supaya semua orang bisa masuk.
+7. Tunggu beberapa menit. Di Bakda buka Lainnya > Akun dan data > Simpan sekarang,
+   lalu setujui izin yang muncul.
+
+Versi web
+---------
+Buat client kedua dengan jenis Web application, isi alamat situs Anda di
+"Authorized JavaScript origins", lalu tempel Client ID-nya di berkas akun.js:
+      const GOOGLE_WEB='....apps.googleusercontent.com';
+
+Yang disimpan hanya satu berkas, bakda.json, di folder khusus aplikasi. Bakda tidak
+bisa melihat berkas Drive Anda yang lain, dan tidak pernah meminta kata sandi.

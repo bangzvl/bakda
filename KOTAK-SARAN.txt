@@ -1,0 +1,79 @@
+KOTAK SARAN BAKDA
+Pesan dari aplikasi masuk ke Google Sheets milik Anda, lalu Anda mendapat email pemberitahuan.
+
+  1. Di komputer, buka sheets.new dengan akun Google Anda. Beri nama, misalnya "Saran Bakda".
+  2. Buka menu Ekstensi > Apps Script. Hapus isi yang ada, tempel skrip di bawah, lalu simpan.
+  3. Klik Deploy (Terapkan) > New deployment. Pada ikon roda gigi pilih Web app.
+       Execute as (Jalankan sebagai): Me (Saya)
+       Who has access (Siapa yang memiliki akses): Anyone (Siapa saja)
+  4. Klik Deploy, lalu Authorize access. Google bisa menampilkan peringatan bahwa aplikasi belum diverifikasi,
+     karena skripnya Anda buat sendiri. Pilih Advanced (Lanjutan), lalu lanjutkan.
+  5. Salin alamat Web app yang berakhiran /exec, isi di KOTAK.url pada donasi.js, lalu bangun ulang aplikasinya.
+
+Alamat itu hanya bisa dipakai untuk mengirim pesan. Isi Sheet tetap hanya bisa dibaca oleh Anda.
+Pesan yang ditulis pengguna sebelum kotak aktif, atau saat tidak ada internet, dikirim otomatis kemudian.
+
+------------------------------------------------------------ SKRIP ------------------------------------------------------------
+// KOTAK SARAN BAKDA
+// Tempel seluruh isi berkas ini di Google Sheets: menu Ekstensi > Apps Script.
+// Tiap pesan dari aplikasi menjadi satu baris di Sheet, lalu Anda mendapat email pemberitahuan.
+
+var LEMBAR = 'Pesan';
+var KIRIM_EMAIL = true;      // ubah menjadi false bila tidak ingin email pemberitahuan
+var BATAS_PER_JAM = 60;      // penahan spam
+
+function doGet() { return balas({ ok: true, nama: 'Kotak saran Bakda' }); }
+
+function doPost(e) {
+  var kunci = LockService.getScriptLock();
+  try {
+    kunci.waitLock(15000);
+    var x = JSON.parse(e.postData.contents);
+    var id = teks(x.id, 40), pesan = teks(x.pesan, 1000);
+    if (!id || pesan.length < 3) return balas({ ok: false, sebab: 'kosong' });
+
+    var ingatan = CacheService.getScriptCache();
+    if (ingatan.get('id-' + id)) return balas({ ok: true, ulang: true });      // pesan yang sama tidak dicatat dua kali
+    var jam = 'n-' + Math.floor(Date.now() / 3600000), n = Number(ingatan.get(jam) || 0);
+    if (n >= BATAS_PER_JAM) return balas({ ok: false, sebab: 'ramai' });
+
+    var jenis = { saran: 'Saran', masalah: 'Laporan masalah', doa: 'Pesan dan doa' }[x.jenis] || 'Saran';
+    var nilai = Math.max(0, Math.min(5, Number(x.nilai) || 0));
+    var s = lembar();
+    s.appendRow([new Date(), jenis, nilai || '', teks(x.nama, 60), teks(x.balas, 80), pesan, teks(x.versi, 12), teks(x.bahasa, 4), teks(x.alat, 140), teks(x.galat, 900), 'Baru']);
+    SpreadsheetApp.flush();
+    ingatan.put('id-' + id, '1', 21600);
+    ingatan.put(jam, String(n + 1), 3700);
+
+    if (KIRIM_EMAIL) try {
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '[Bakda] ' + jenis + (nilai ? ' (' + nilai + '/5)' : ''),
+        pesan + '\n\nDari: ' + (teks(x.nama, 60) || 'tanpa nama') + '\nBalas ke: ' + (teks(x.balas, 80) || 'tidak diisi') +
+        '\nVersi: ' + teks(x.versi, 12) + '\nPonsel: ' + teks(x.alat, 140) + (x.galat ? '\nGalat: ' + teks(x.galat, 900) : '') +
+        '\n\nSemua pesan: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    } catch (g) { console.log(g); }                                              // email gagal tidak menghilangkan pesan
+    return balas({ ok: true });
+  } catch (g) {
+    console.log(g);
+    return balas({ ok: false, sebab: 'galat' });
+  } finally { kunci.releaseLock(); }
+}
+
+function lembar() {
+  var b = SpreadsheetApp.getActiveSpreadsheet(), s = b.getSheetByName(LEMBAR);
+  if (!s) {
+    s = b.insertSheet(LEMBAR, 0);
+    s.appendRow(['Waktu', 'Jenis', 'Nilai', 'Nama', 'Balas ke', 'Pesan', 'Versi', 'Bahasa', 'Ponsel', 'Galat', 'Status']);
+    s.setFrozenRows(1);
+    s.getRange('A1:K1').setFontWeight('bold');
+    s.setColumnWidth(6, 420);
+  }
+  return s;
+}
+
+// dipotong sesuai batas, dan dicegah menjadi rumus di Sheet
+function teks(v, maks) {
+  var t = String(v == null ? '' : v).trim().slice(0, maks);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+
+function balas(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

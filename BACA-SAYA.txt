@@ -1,0 +1,97 @@
+BAKDA - Baca keseharian Al-Qur'an
+
+Membuka di komputer
+  Ekstrak folder ini, lalu klik dua kali index.html.
+  Murottal Al-Husary untuk juz 30, Al-Fatihah, Al-Kahf, Yasin, Ar-Rahman, Al-Waqi'ah, dan Al-Mulk
+  tersimpan di folder audio dan berjalan tanpa internet, begitu juga sebelas suara adzan dan suara huruf Hijaiyah.
+  Surah dan qari lain diputar lewat internet, selalu dengan suara qari yang dipilih.
+
+Memasang di ponsel
+  1. Unggah isi folder ini ke hosting web dengan HTTPS (misalnya Netlify, Cloudflare Pages, GitHub Pages, atau hosting Anda).
+  2. Buka alamatnya di ponsel.
+  3. Android/Chrome: menu titik tiga, lalu "Instal aplikasi". iPhone/Safari: tombol Bagikan, lalu "Tambah ke Layar Utama".
+
+Pengingat saat aplikasi ditutup
+  Kartu pengingat muncul selama Bakda terbuka. Agar ponsel tetap mengingatkan, buka lonceng, Atur,
+  lalu simpan jadwal 30 hari (.ics) dan buka berkasnya dengan aplikasi kalender ponsel. Ulangi tiap bulan.
+
+Mengubah aplikasi
+  index.html   kerangka halaman
+  gaya.css     warna dan tampilan
+  inti.js      waktu shalat, kalender Hijriah, penyimpanan
+  quran.js     pembaca, pencarian, hafalan
+  logo.js      logo Bakda (vektor)
+  kenal.js     halaman pengenal dan pilihan tampilan
+  nabi.js      cerita dan ilustrasi 25 nabi
+  gerak.js     peraga gerakan shalat beranimasi
+  panduan.js   panduan shalat, wudhu, dan jenazah
+  jenazah.js   animasi dan langkah pengurusan jenazah
+  kabar.js     jadwal kegiatan, kartu pengingat, riwayat, notifikasi, berkas kalender
+  adzan.js     pemutar dan pilihan suara adzan
+  cari.js      pencarian di seluruh aplikasi
+  doa.js       kartu, ikon, dan halaman rinci doa serta dzikir
+  bahasa.js    pilihan bahasa Indonesia, Inggris, dan Melayu (kamusnya di data/bhs)
+  versi.js     nomor versi, pemberitahuan pembaruan, dan halaman aplikasi Android
+  versi.json   nomor versi yang diperiksa aplikasi
+  akun.js      masuk dengan akun dan penyimpanan data (panduan: MASUK-GOOGLE.txt)
+  tutor.js     tutorial untuk pengguna baru
+  luar.js      kontrol di panel notifikasi Android
+  masjid.js    masjid terdekat: peta, daftar, dan rute (perlu internet)
+  peta/        pustaka peta MapLibre beserta lisensinya
+  bunyi.js     pemutar suara doa dan narasi kisah nabi
+  qari.js      kartu qari, contoh suara, kecepatan, ulang, dan jeda ayat
+  bacaan.js    bacaan shalat dan wudhu bersuara, kata yang dibaca menyala
+  tajwid.js    hukum dan warna tajwid, dihitung dari teks
+  mushaf.js    mushaf satu surah penuh, penanda bacaan, dan kartu tentang surah
+  hijaiyah.js  belajar huruf, harakat, sambung, membaca, menulis, dan kuis
+  cuaca.js     cuaca dan perkiraan 7 hari di beranda (perlu internet)
+  pulau2.js    isi pulau untuk adzan, waktu shalat, peta, dan doa
+  nada.js      halaman nada tilawah dan pembuat contoh nadanya
+  donasi.js    halaman donasi QRIS serta kotak saran (alamat penerima diisi di KOTAK pada berkas ini, cara membuatnya ada di KOTAK-SARAN.txt)
+  tambahan.js  catatan, gambar ayat, target, cadangan data
+  pulau.js     pemutar murottal bergaya Dynamic Island
+  beranda.js   beranda dan langit beranimasi
+  ibadah.js    jadwal, kiblat, kalender, zakat, dan fitur lain
+  logo/        logo dan ikon versi putih dan hitam (SVG)
+  data/        teks Al-Qur'an, tafsir, doa, kota
+  Setelah mengubah berkas, naikkan nomor versi di sw.js.
+
+Fitur "Tanya Al-Qur'an" hanya berjalan pada versi yang dibuka di Claude.
+
+Sumber data
+  Teks Arab, latin, terjemahan, tafsir: Kementerian Agama RI, melalui github.com/Otang45/muslim-api.
+    Repositori itu tidak mencantumkan lisensi. Sebelum menerbitkan aplikasi untuk umum atau komersial, mintalah izin
+    dan tashih teks kepada LPMQ Kementerian Agama RI.
+  Doa dan dzikir: fitrahive/dua-dhikr (MIT), ArrayIterator/json-dhikr (MIT).
+  Panduan jenazah, shalat sunnah, dan cerita nabi disusun ringkas; periksakan kepada ustaz sebelum dirilis.
+  Panduan shalat, tahlil, sebagian doa, Asmaul Husna: SecretArrow/MIHRAB (Apache License 2.0), ejaan disunting.
+  Koordinat kota: yusufsyaifudin/wilayah-indonesia.
+  Murottal: everyayah.com. Berkas di folder audio: github.com/salhmohammadx2-debug/khatmah-audio-32k,
+    bersumber dari EveryAyah. Hak rekaman pada qari dan penerbitnya; pastikan izinnya sebelum dipakai komersial.
+  Suara doa: rekaman Hamad Ad-Duraihim (github.com/rn0x/Adhkar-json), ayat dari murottal As-Sudais,
+    sisanya suara komputer Piper. Narasi kisah nabi memakai suara komputer Supertonic 3 (model OpenRAIL-M).
+  Adzan: github.com/abodehq/Athan-MP3, tanpa keterangan lisensi. Iklan situs di akhir rekaman sudah dipotong.
+    Mintalah izin atau ganti dengan rekaman sendiri sebelum aplikasi dirilis untuk umum.
+  Lima suara adzan tambahan dan doa sesudah adzan: paket npm homebridge-adhanpod (MIT).
+  Suara nama huruf: github.com/razunatmohammed88-cyber/arabic-alphabet-audio (MIT).
+  Cuaca: Open-Meteo.com (CC BY 4.0), gratis untuk pemakaian nonkomersial.
+  Font: Scheherazade New, SIL Open Font License.
+
+MERILIS VERSI BARU
+  1. Ubah VERSI dan CATATAN di versi.js.
+  2. Naikkan nomor C di sw.js, misalnya quran-harian-v21.
+  3. Samakan "versi" di versi.json dan tulis ringkasannya di "catatan".
+  4. Unggah semua berkas. Pengguna yang membuka aplikasi akan melihat kartu "Pembaruan tersedia".
+  Untuk aplikasi Android, alamat situs harus diisi saat APK dibuat agar bisa memeriksa versi baru.
+
+APLIKASI ANDROID
+  bakda.apk ada di folder ini dan diunduh dari menu Aplikasi Android. Perlu Android 7 ke atas.
+  Server harus mengirim berkas .apk dengan jenis application/vnd.android.package-archive.
+  Kunci penandatangan ada di bakda-android-sumber.zip. Simpan baik-baik, karena tanpa kunci itu
+  APK versi berikutnya tidak bisa dipasang di atas versi ini.
+
+SUMBER VERSI 2.0
+  Terjemahan Inggris: Rowwad Translation Center (QuranEnc.com).
+  Terjemahan Melayu: Abdullah Muhammad Basmeih (Tanzil.net).
+  Arti doa bahasa Inggris: sebagian dari fitrahive/dua-dhikr (MIT), sebagian ditulis untuk aplikasi ini.
+  Gambar masjid: model 3D buatan sendiri. Huruf: Inter dan Plus Jakarta Sans (SIL Open Font License).
