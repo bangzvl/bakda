@@ -29,7 +29,7 @@ const kunciM=x=>x.a.toFixed(4)+','+x.b.toFixed(4),namaS=x=>S.mjN?.[kunciM(x)];
 const namaM=x=>x.n||namaS(x)||(x.d?`${T(x.ms?'Musala':'Masjid')} ${T('di')} ${x.d}`:T(x.ms?'Musala':'Masjid'));
 const jedaU=()=>new Promise(r=>setTimeout(r));
 async function namaiM(no){const N=16384,Q=MJ.L.filter(x=>!x.d).slice(0,160),P=new Map();if(!Q.length)return;for(const x of Q){const X=xU(x.b,N),Y=yU(x.a,N),k=Math.floor(X)+'/'+Math.floor(Y);(P.get(k)||P.set(k,[]).get(k)).push([x,X,Y])}
-  for(const[k,L]of P){const B=MJ.mentah.get(k);if(!B)continue;await jedaU();if(no&&no!==MJ.sibuk)return;const[a,b]=k.split('/').map(Number),J=bacaLapis(B,a,b,'transportation_name',2).filter(j=>j.n),K=bacaLapis(B,a,b,'place',1).filter(j=>j.n&&/suburb|quarter|neighbourhood|village|hamlet|town/.test(j.c));
+  for(const[k,L]of P){const B=MJ.mentah.get(k);if(!B)continue;await jedaU();if(no&&no!==MJ.sibuk)return;const[a,b]=k.split('/').map(Number),J=bacaLapis(B,a,b,'transportation_name',2).filter(j=>j.n&&!/busway|rail|transit|aerialway|ferry|motorway/.test(j.c||'')&&!/transjakarta|busway|koridor|\btol\b|\bkrl\b|\bmrt\b|\blrt\b/i.test(j.n)),K=bacaLapis(B,a,b,'place',1).filter(j=>j.n&&/suburb|quarter|neighbourhood|village|hamlet|town/.test(j.c));
     for(const[x,X,Y]of L){const s=40075017*Math.cos(x.a*Math.PI/180)/N;let d=140/s,n='';for(const j of J)for(const g of j.g)for(let i=2;i<g.length;i+=2){const x1=g[i-2],y1=g[i-1],dx=g[i]-x1,dy=g[i+1]-y1,t=Math.max(0,Math.min(1,((X-x1)*dx+(Y-y1)*dy)/(dx*dx+dy*dy||1))),q=Math.hypot(X-x1-t*dx,Y-y1-t*dy);if(q<d){d=q;n=j.n}}
       if(!n){let q0=1500/s;for(const j of K)for(const g of j.g){const q=Math.hypot(X-g[0],Y-g[1]);if(q<q0){q0=q;n=j.n}}}if(n)x.d=n.replace(/^Jalan /i,'Jl. ').slice(0,60)}}
   MJ.segar();if(MJ.pilih)MJ.kartu()}
