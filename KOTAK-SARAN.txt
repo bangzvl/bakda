@@ -41,7 +41,7 @@ function doPost(e) {
     var jenis = { saran: 'Saran', masalah: 'Laporan masalah', doa: 'Pesan dan doa' }[x.jenis] || 'Saran';
     var nilai = Math.max(0, Math.min(5, Number(x.nilai) || 0));
     var s = lembar();
-    s.appendRow([new Date(), jenis, nilai || '', teks(x.nama, 60), teks(x.balas, 80), pesan, teks(x.versi, 12), teks(x.bahasa, 4), teks(x.alat, 140), teks(x.galat, 900), 'Baru']);
+    s.appendRow([new Date(), jenis, nilai || ''].concat([teks(x.nama, 60), teks(x.balas, 80), pesan, teks(x.versi, 12), teks(x.bahasa, 4), teks(x.alat, 140), teks(x.galat, 900), 'Baru'].map(sel)));
     SpreadsheetApp.flush();
     ingatan.put('id-' + id, '1', 21600);
     ingatan.put(jam, String(n + 1), 3700);
@@ -71,10 +71,9 @@ function lembar() {
   return s;
 }
 
-// dipotong sesuai batas, dan dicegah menjadi rumus di Sheet
-function teks(v, maks) {
-  var t = String(v == null ? '' : v).trim().slice(0, maks);
-  return /^[=+\-@]/.test(t) ? "'" + t : t;
-}
+function teks(v, maks) { return String(v == null ? '' : v).trim().slice(0, maks); }
+
+// tanda petik membuat Sheet menyimpannya apa adanya: nomor tidak kehilangan angka 0, dan isi pesan tidak menjadi rumus
+function sel(t) { return /^[=+\-@\d]/.test(t) ? "'" + t : t; }
 
 function balas(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
