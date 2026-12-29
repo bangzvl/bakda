@@ -1,5 +1,5 @@
 // galat terakhir disimpan di ingatan saja, hanya ikut terkirim bila pengguna mengirim pesan
-const galatT=[];addEventListener('error',e=>e.message&&galatT.push(`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`.slice(0,200)));addEventListener('unhandledrejection',e=>galatT.push(String(e.reason?.message||e.reason).slice(0,200)));
+const galatT=[];addEventListener('error',e=>e.message&&!/^(chrome|moz|safari-web)-extension:/.test(e.filename||'')&&galatT.push(`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`.slice(0,200)));addEventListener('unhandledrejection',e=>galatT.push(String(e.reason?.message||e.reason).slice(0,200)));
 // Inti: penyimpanan, navigasi, ikon, waktu shalat, kalender Hijriah
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
