@@ -14,6 +14,7 @@ Alamat itu hanya bisa dipakai untuk mengirim pesan. Isi Sheet tetap hanya bisa d
 Pesan yang ditulis pengguna sebelum kotak aktif, atau saat tidak ada internet, dikirim otomatis kemudian.
 
 ------------------------------------------------------------ SKRIP ------------------------------------------------------------
+/** @OnlyCurrentDoc  Skrip ini hanya boleh membuka Sheet tempatnya dipasang, bukan berkas Drive yang lain. */
 // KOTAK SARAN BAKDA
 // Tempel seluruh isi berkas ini di Google Sheets: menu Ekstensi > Apps Script.
 // Tiap pesan dari aplikasi menjadi satu baris di Sheet, lalu Anda mendapat email pemberitahuan.

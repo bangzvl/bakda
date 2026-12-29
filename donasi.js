@@ -8,7 +8,7 @@ AKSI.simpanQR=async()=>{const c=document.createElement('canvas'),W=1080,H=1420;c
 AKSI.salinNMID=async()=>{try{await navigator.clipboard.writeText(QRIS.nmid);pesan('NMID disalin')}catch{pesan('NMID '+QRIS.nmid)}};
 AKSI.besarQR=()=>buka('Pindai kode ini',`<div class="qrW qrB">${svgQR()}</div><p class="ket" style="text-align:center;margin-top:12px">Terangkan layar bila kode sulit terbaca.</p>`);
 // Alamat kotak saran (Google Apps Script milik pengelola, lihat KOTAK-SARAN.txt). Pesan dikirim langsung dari aplikasi.
-const KOTAK={url:''};
+const KOTAK={url:'https://script.google.com/macros/s/AKfycbwH5vSnjPOd9e2Jys6gx5qCAlwNXOMhbkfy07FA8T9I42ZcV25697yosw90tpxGthe_/exec'};
 S.dn??={n:20000,L:[]};S.saran??=[];S.saran.forEach(p=>p.id??='l'+(p.t||0).toString(36));let dnTab='qris';
 const NOMD=[5000,10000,20000,50000,100000,250000];
 const kartuDonasi=()=>`<a class="dnX" href="#donasi"><svg viewBox="0 0 160 120" aria-hidden="true"><path class="a" d="M80 104C46 84 26 64 26 42a26 26 0 0154-6 26 26 0 0154 6c0 22-20 42-54 62z"/><path class="b" d="M80 34c4 10 22 14 22 30 0 4-1 7-2 10H60c-1-3-2-6-2-10 0-16 18-20 22-30z"/><path class="b" d="M56 76h48v10H56z"/></svg><div><b>Dukung Bakda</b><small>Bantu aplikasi ini tetap gratis dan tanpa iklan</small></div><span class="tmb">Donasi</span></a>`;

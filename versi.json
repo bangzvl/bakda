@@ -1,7 +1,7 @@
 {
- "versi": "2.7.2",
- "catatan": "Pembaruan sekarang langsung terpasang, dan nama jalan di peta masjid lebih tepat.",
- "catatan_en": "Updates now install right away, and street names on the mosque map are more accurate.",
- "catatan_ms": "Kemas kini kini terus dipasang, dan nama jalan di peta masjid lebih tepat.",
+ "versi": "2.8",
+ "catatan": "Kotak saran sudah aktif. Saran dan laporan masalah langsung sampai ke pengelola Bakda.",
+ "catatan_en": "The suggestion box is active. Suggestions and problem reports go straight to the Bakda team.",
+ "catatan_ms": "Kotak cadangan sudah aktif. Cadangan dan laporan masalah terus sampai kepada pengurus Bakda.",
  "situs": "https://bangzvl.github.io/bakda/"
 }
